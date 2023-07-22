@@ -75,8 +75,7 @@ app.post("/login", (req, res) => {
       const result = await userModel.findOne({ email: email });
 
       if (result) {
-        const dataSend = {
-          _id: result._id,
+        const dataSend = {         
           firstname: result.firstname,
           lastname: result.lastname,
           email: result.email,
@@ -125,7 +124,7 @@ const productSchema = mongoose.Schema({
 
 // model
 
-const productsModel = mongoose.model("products ", productSchema);
+const productsModel = mongoose.model("products", productSchema);
 
 // AQUI GUARDAMOS LOS PRODUCTOS
 
@@ -147,6 +146,20 @@ app.get("/product", async(req, res) =>{
   res.send (JSON.stringify(data))
 })
 
+app.post("/product/:id", async(req, res) =>{
+  const data = await productsModel.update({})
+  res.send (JSON.stringify(data))
+})
+
+app.delete("/product/:id", async(req, res) =>{
+  const data = await productsModel.delete({})
+  res.send (JSON.stringify(data))
+})
+
+app.get("/product/:_id", async(req, res) =>{
+  const data = await productsModel.findById({})
+  res.send (JSON.stringify(data))
+})
 
 // app.listen(PORT, () => console.log("server esta ecuchando en port 8080"));
 

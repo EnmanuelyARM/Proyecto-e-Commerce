@@ -3,7 +3,8 @@
 const request = require('supertest');
 const express = require('express');
 const mongoose = require('mongoose');
-const app = require('./index'); // Asegúrate de que el archivo se llame app.js y esté en el mismo directorio
+const app = require('./index'); 
+// const { default: productSlice } = require('../frontend/src/redux/productSlice');
 
 describe('Test de la API', () => {
   it('Debería responder "Va corriendo" en la ruta raíz', async () => {
@@ -40,23 +41,39 @@ describe('Test de la API', () => {
     expect(response.body.data).toBeDefined();
   });
 
-  // it('Debería cargar un producto', async () => {
-  //   const response = await request(app)
-  //     .post('/uploadProducts')
-  //     .send({
-  //       name: 'Product 1',
-  //       category: 'Category 1',
-  //       image: 'product.jpg',
-  //       price: '19.99',
-  //       description: 'This is a product description.',
-  //     });
-  //   expect(response.statusCode).toBe(200);
-  //   expect(response.body.message).toBe('Product Uploaded 🤩');
-  // });
+  it('Debería cargar un producto', async () => {
+    const response = await request(app)
+      .post('/uploadProducts')
+      .send({
+        name: 'Product 1',
+        category: 'Category 1',
+        image: 'product.jpg',
+        price: '19.99',
+        description: 'This is a product description.',
+      });
+    expect(response.statusCode).toBe(200);
+    expect(response.body.message).toBe('Product Uploaded 🤩');
+  });
+
+  it('Debería eliminar un producto', async () => {
+    const response = await request(app)
+      .post('/uploadProducts')
+      .send({
+        name: 'Product 1',
+        category: 'Category 1',
+        image: 'product.jpg',
+        price: '19.99',
+        description: 'This is a product description.',
+      });
+    expect(response.statusCode).toBe(200);
+    expect(response.body.message).toBe('Product Uploaded 🤩');
+  });
 
   it('Debería obtener una lista de productos', async () => {
     const response = await request(app).get('/product');
-    expect(response.statusCode).toBe(200);
-    expect(response.body).toBeDefined();
+    let model = await mongoose.Collection('Products')
+    expect(response.body).toBe(productsModel);
+    //expect(response.body).toBeDefined();
   }, 30000);
+  // hacer comparacion con el modelo
 });
