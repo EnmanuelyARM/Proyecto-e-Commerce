@@ -4,7 +4,6 @@ const request = require('supertest');
 const express = require('express');
 const mongoose = require('mongoose');
 const app = require('./index'); 
-// const { default: productSlice } = require('../frontend/src/redux/productSlice');
 
 describe('Test de la API', () => {
   it('Debería responder "Va corriendo" en la ruta raíz', async () => {
@@ -73,7 +72,10 @@ describe('Test de la API', () => {
     const response = await request(app).get('/product');
     let model = await mongoose.Collection('Products')
     expect(response.body).toBe(productsModel);
-    //expect(response.body).toBeDefined();
+    expect(response.body).toBeDefined();
   }, 30000);
   // hacer comparacion con el modelo
 });
+
+
+
